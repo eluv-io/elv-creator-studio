@@ -435,6 +435,31 @@ export const MediaCatalogCommonFields = observer(({type, live, mediaId}) => {
             }
           </Inputs.InputWrapper>
       }
+
+      <Inputs.FabricBrowser
+        {...inputProps}
+        {...l10n.media.trailer_video}
+        fabricBrowserProps={{
+          video: true,
+          allowCompositions: true,
+          allowClips: true
+        }}
+        autoUpdate={false}
+        field="trailer_video"
+        previewable
+      />
+      <Inputs.FabricBrowser
+        {...inputProps}
+        {...l10n.media.preview_video}
+        fabricBrowserProps={{
+          video: true,
+          allowCompositions: true,
+          allowClips: true
+        }}
+        autoUpdate={false}
+        field="preview_video"
+        previewable
+      />
     </>
   );
 });

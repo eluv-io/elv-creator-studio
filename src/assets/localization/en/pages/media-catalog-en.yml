@@ -301,6 +301,7 @@ form:
       description: If specified, the poster will be permanently visible even when the poster is playing. This is useful in cases where the content is audio only.
     trailer_video:
       label: Trailer Video
+      description: Specify a trailer video for this content
     preview_video:
       label: Preview Video
       description: Specify a video to be used in previews, such as on hover cards

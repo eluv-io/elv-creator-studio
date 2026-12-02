@@ -336,31 +336,6 @@ const MediaConfiguration = observer(({mediaItem}) => {
               </>
           }
 
-          <Inputs.FabricBrowser
-            {...inputProps}
-            {...l10n.media.trailer_video}
-            fabricBrowserProps={{
-              video: true,
-              allowCompositions: true,
-              allowClips: true
-            }}
-            autoUpdate={false}
-            field="trailer_video"
-            previewable
-          />
-          <Inputs.FabricBrowser
-            {...inputProps}
-            {...l10n.media.preview_video}
-            fabricBrowserProps={{
-              video: true,
-              allowCompositions: true,
-              allowClips: true
-            }}
-            autoUpdate={false}
-            field="preview_video"
-            previewable
-          />
-
           <Inputs.List
             {...inputProps}
             {...l10n.media.additional_views}
@@ -585,7 +560,11 @@ const MediaCatalogMediaItem = observer(() => {
       section="mediaCatalog"
       useHistory
     >
-      <MediaCatalogCommonFields type="media" live={mediaItem.live_video} mediaId={mediaItemId} />
+      <MediaCatalogCommonFields
+        type="media"
+        live={mediaItem.live_video}
+        mediaId={mediaItemId}
+      />
 
       {
         ["Link"].includes(mediaItem.media_type) ? null :
