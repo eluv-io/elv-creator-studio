@@ -250,6 +250,18 @@ const MediaConfiguration = observer(({mediaItem}) => {
                       field="offerings"
                     />
                 }
+                <Inputs.Select
+                  {...inputProps}
+                  {...l10n.media.show_vertical_video}
+                  defaultValue=""
+                  options={[
+                    { label: "Never", value: "" },
+                    { label: "Toggleable", value: "toggle" },
+                    { label: "Mobile Only", value: "mobile" },
+                    { label: "Always", value: "always" },
+                  ]}
+                  field="show_vertical_video"
+                />
                 <Inputs.Date
                   {...inputProps}
                   {...l10n.media.date}
@@ -264,18 +276,6 @@ const MediaConfiguration = observer(({mediaItem}) => {
                 {
                   !mediaItem.live_video ?
                     <>
-                      <Inputs.Select
-                        {...inputProps}
-                        {...l10n.media.show_vertical_video}
-                        defaultValue=""
-                        options={[
-                          { label: "Never", value: "" },
-                          { label: "Toggleable", value: "toggle" },
-                          { label: "Mobile Only", value: "mobile" },
-                          { label: "Always", value: "always" },
-                        ]}
-                        field="show_vertical_video"
-                      />
                       <Inputs.Checkbox
                         {...inputProps}
                         {...l10n.media.allow_download}
