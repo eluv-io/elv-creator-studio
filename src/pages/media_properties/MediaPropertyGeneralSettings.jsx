@@ -598,7 +598,22 @@ const MediaPropertyGeneralSettings = observer(() => {
             ]}
           />
       }
-
+      <Inputs.Select
+        {...inputProps}
+        {...l10n.general.playout_unauthorized_alternate_page}
+        subcategory={l10n.categories.permissions}
+        path={UrlJoin(inputProps.path, "permissions")}
+        field="playout_unauthorized_alternate_page_id"
+        defaultValue=""
+        options={[
+          {label: "None", value: ""},
+          ...Object.keys(info.pages || {})
+            .map(pageId => ({
+              label: info.pages[pageId].label,
+              value: pageId
+            }))
+        ]}
+      />
 
       <Title order={3} mt={50}  mb="md">{l10n.categories.additional_settings}</Title>
 

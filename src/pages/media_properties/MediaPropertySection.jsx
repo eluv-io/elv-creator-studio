@@ -839,12 +839,20 @@ const FilterOptions = observer(() => {
             />
             {
               !section.filters.show_primary_filter_in_page_view ? null :
-                <Inputs.Checkbox
-                  {...inputProps}
-                  {...l10n.sections.display.show_secondary_filter_in_page_view}
-                  field="show_secondary_filter_in_page_view"
-                  defaultValue={false}
-                />
+                <>
+                  <Inputs.Checkbox
+                    {...inputProps}
+                    {...l10n.sections.display.show_secondary_filter_in_page_view}
+                    field="show_secondary_filter_in_page_view"
+                    defaultValue={false}
+                  />
+                  <Inputs.Checkbox
+                    {...inputProps}
+                    {...l10n.sections.display.show_alternate_icon_filter_in_page_view}
+                    field="show_alternate_icon_filter_in_page_view"
+                    defaultValue={false}
+                  />
+                </>
             }
           </>
       }

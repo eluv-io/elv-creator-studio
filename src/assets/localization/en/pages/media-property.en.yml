@@ -304,6 +304,9 @@ form:
     permission_items_unauthorized_alternate_page:
       label: Alternate Page
       description: If the user is not authorized to purchase any required permission items, this page will be shown.
+    playout_unauthorized_alternate_page:
+      label: Playout Unauthorized Alternate Page
+      description: If the user reaches a media page that they are unauthorized to view,
     alternate_page:
       label: Alternate Page
       description: If the user doesn't at least one of the specified permissions, this page will be shown
@@ -1082,6 +1085,9 @@ form:
       show_secondary_filter_in_page_view:
         label: Show Secondary Filter in Page View
         description: If specified, the secondary filter options will be shown for this section when displayed on a page.
+      show_alternate_icon_filter_in_page_view:
+        label: Show Alternate Icon Filter Format in Page View
+        description: If specified, icon filter cards will be shown in an alternate slimmer format
       show_group_by_in_page_view:
         label: Show Grouping in Page View
         description: If specified, the content groups will be shown for this section when displayed on a page.
