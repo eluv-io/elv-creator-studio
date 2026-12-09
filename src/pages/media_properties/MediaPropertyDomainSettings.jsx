@@ -394,6 +394,22 @@ const MediaPropertyDomainSettings = observer(() => {
         field="tv_login_custom_domain"
         defaultValue=""
       />
+      <Inputs.URL
+        {...inputProps}
+        {...l10n.domain.embed_url_custom_domain}
+        subcategory={l10n.categories.domain_settings}
+        path="/public/asset_metadata/info/domain"
+        field="embed_url_custom_domain"
+        defaultValue=""
+      />
+      <Inputs.URL
+        {...inputProps}
+        {...l10n.domain.playout_url_custom_domain}
+        subcategory={l10n.categories.domain_settings}
+        path="/public/asset_metadata/info/domain"
+        field="playout_url_custom_domain"
+        defaultValue=""
+      />
       <Inputs.Checkbox
         {...inputProps}
         {...l10n.domain.hide_home_button}
