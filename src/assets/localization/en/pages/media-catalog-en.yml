@@ -126,6 +126,9 @@ form:
     test_content:
       label: Test Content
       description: If specified, this content will be marked as test content. It will not be shown anywhere unless the user has permissions.
+    refined_permissions:
+      label: Refined Permissions
+      description: Adjust specific permission settings for certain permission items
   media:
     list:
       columns:
@@ -257,9 +260,15 @@ form:
     allow_download:
       label: Allow Download
       description: "If specified, users will be able to download this content. Note: Content must have a clear DRM offering available for download"
+    allow_copy_embed_url:
+      label: Allow Copyable Streaming Url
+      description: If specified, users will be able to copy a shareable link to this content.
+    allow_copy_playout_urls:
+      label: Allow Copyable Playout Urls
+      description: If specified, users will be able to copy direct playout URLs for this content.
     show_vertical_video:
       label: Show Vertical Video
-      description: "(If supported by this content)"
+      description: (If supported by this content)
     start_time:
       label: Start Time
       description: Scheduled start time of this live video

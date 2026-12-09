@@ -104,7 +104,7 @@ const VideoBrowser = observer(({libraryId, objectId, allowCompositions, allowCli
   const library = fabricBrowserStore.libraries[libraryId];
 
   return (
-    <Container p={0}>
+    <Container p={0} maw={1200}>
       <Group mb="md" align="center">
         <IconButton
           label={rootStore.l10n.components.fabric_browser.back_to_library_selection}
@@ -188,7 +188,7 @@ const ObjectBrowser = observer(({libraryId, video, allowCompositions, allowClips
   const library = fabricBrowserStore.libraries[libraryId];
 
   return (
-    <Container p={0}>
+    <Container p={0} maw={1200}>
       <Group mb="md" align="center">
         <IconButton
           label={rootStore.l10n.components.fabric_browser.back_to_library_selection}
@@ -278,7 +278,7 @@ const LibraryBrowser = observer(({Submit}) => {
     .sort(SortTable({sortStatus}));
 
   return (
-    <Container p={0}>
+    <Container p={0} maw={1200}>
       <Filter value={filter} setValue={setFilter} Submit={Submit} />
       <DataTable
         height={Math.max(250, uiStore.viewportHeight - 350)}
@@ -329,7 +329,7 @@ export const FabricBrowser = observer(({title, label, video, allowCompositions, 
   };
 
   return (
-    <Modal opened onClose={Close} centered size={1000} title={title} padding="xl">
+    <Modal opened onClose={Close} centered size={1200} title={title} padding="xl">
       {
         objectId ?
           <VideoBrowser

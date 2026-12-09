@@ -268,20 +268,34 @@ const MediaConfiguration = observer(({mediaItem}) => {
                   subcategory={l10n.categories.media}
                   field="date"
                 />
+
                 <Inputs.Checkbox
                   {...inputProps}
                   {...l10n.media.live_video}
                   field="live_video"
                 />
                 {
-                  !mediaItem.live_video ?
+                  !mediaItem.clip || mediaItem.live_video ? null :
                     <>
-                      <Inputs.Checkbox
+                      <Inputs.Number
                         {...inputProps}
-                        {...l10n.media.allow_download}
-                        field="allow_download"
+                        {...l10n.media.clip_start_time}
+                        path={UrlJoin(inputProps.path, "media_link_info")}
+                        field="clip_start_time"
+                        min={0}
+                        max={mediaItem.media_link_info?.clip_end_time}
                       />
-                    </> :
+                      <Inputs.Number
+                        {...inputProps}
+                        {...l10n.media.clip_end_time}
+                        path={UrlJoin(inputProps.path, "media_link_info")}
+                        field="clip_end_time"
+                        min={mediaItem.media_link_info?.clip_start_time || 0}
+                      />
+                    </>
+                }
+                {
+                  !mediaItem.live_video ? null :
                     <>
                       <Inputs.DateTime
                         {...inputProps}
@@ -310,26 +324,6 @@ const MediaConfiguration = observer(({mediaItem}) => {
                         defaultValue={true}
                         subcategory={l10n.categories.media}
                         field="enable_dvr"
-                      />
-                    </>
-                }
-                {
-                  !mediaItem.clip || mediaItem.live_video ? null :
-                    <>
-                      <Inputs.Number
-                        {...inputProps}
-                        {...l10n.media.clip_start_time}
-                        path={UrlJoin(inputProps.path, "media_link_info")}
-                        field="clip_start_time"
-                        min={0}
-                        max={mediaItem.media_link_info?.clip_end_time}
-                      />
-                      <Inputs.Number
-                        {...inputProps}
-                        {...l10n.media.clip_end_time}
-                        path={UrlJoin(inputProps.path, "media_link_info")}
-                        field="clip_end_time"
-                        min={mediaItem.media_link_info?.clip_start_time || 0}
                       />
                     </>
                 }

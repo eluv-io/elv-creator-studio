@@ -70,6 +70,29 @@ export const MediaCatalogPermissionSettings = observer(({type, mediaId}) => {
             />
           </>
       }
+      {
+        type !== "media" ? null :
+          <>
+            {
+              mediaItem.live_video ? null :
+                <Inputs.Checkbox
+                  {...inputProps}
+                  {...l10n.media.allow_download}
+                  field="allow_download"
+                />
+            }
+            <Inputs.Checkbox
+              {...inputProps}
+              {...l10n.media.allow_copy_embed_url}
+              field="allow_copy_embed_url"
+            />
+            <Inputs.Checkbox
+              {...inputProps}
+              {...l10n.media.allow_copy_playout_urls}
+              field="allow_copy_playout_urls"
+            />
+          </>
+      }
     </>
   );
 });
@@ -295,7 +318,6 @@ export const MediaCatalogCommonFields = observer(({type, live, mediaId}) => {
             {...inputProps}
             {...l10n.media.sidebar_title}
             localizable
-            required
             field="sidebar_title"
           />
       }
